@@ -1,0 +1,26 @@
+# Secrets and installer state (never commit)
+/config/env.php
+/storage/installed.lock
+
+# Runtime data
+/storage/logs/*.log
+/storage/private/uploads/**
+/storage/private/exports/**
+/storage/cache/**
+/tests/fixtures/*.png
+
+# Keep empty placeholder directories tracked
+!/storage/logs/.gitkeep
+!/storage/private/uploads/clips/.gitkeep
+!/storage/private/exports/.gitkeep
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Composer / node (no build chain today, kept for future tooling)
+/vendor/
+/node_modules/

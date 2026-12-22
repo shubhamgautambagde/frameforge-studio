@@ -1,0 +1,18 @@
+# Replace https://example.test with the production origin before launch.
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /projects
+Disallow: /jobs
+Disallow: /clips
+Disallow: /captions
+Disallow: /exports
+Disallow: /billing
+Disallow: /settings
+Disallow: /notifications
+Disallow: /admin
+Disallow: /login
+Disallow: /register
+Disallow: /password
+
+Sitemap: https://example.test/sitemap.xml

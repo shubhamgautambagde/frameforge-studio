@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrameForge Studio — AI Video Generator (Demo)</title>
+<meta name="description" content="FrameForge Studio is a self-hosted AI video storyboard and render-queue studio built with PHP and MySQL. Static demo page with features and pricing in ₹.">
+<style>
+:root{--primary:#4f46e5;--primary-hover:#4338ca;--accent:#0ea5e9;--bg:#f6f7fb;--surface:#fff;--border:#e2e6ef;--text:#1f2430;--muted:#5b6472;--radius:12px;--shadow:0 1px 3px rgba(16,24,40,.08),0 1px 2px rgba(16,24,40,.06)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.55}
+a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}
+.container{width:min(1120px,100% - 2rem);margin-inline:auto}
+header{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0}
+.header-inner{display:flex;align-items:center;gap:24px;padding:14px 0;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.15rem;color:var(--text)}
+nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;padding:10px 18px;border-radius:8px;font-weight:600;border:1px solid transparent}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-hover);text-decoration:none}
+.btn-secondary{background:var(--surface);color:var(--text);border-color:var(--border)}
+.demo-banner{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:var(--radius);padding:14px 18px;margin:24px 0}
+.hero{padding:48px 0 24px;text-align:center}
+.hero h1{font-size:2.2rem;line-height:1.2;margin:0 0 14px}
+.lead{font-size:1.1rem;color:var(--muted);max-width:720px;margin:0 auto 24px}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.grid{display:grid;gap:16px;margin:24px 0}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:860px){.grid-3{grid-template-columns:1fr}.hero h1{font-size:1.7rem}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+.card h3{margin-top:0}.muted{color:var(--muted)}
+.price{font-size:2rem;font-weight:800;margin:8px 0}
+.price span{font-size:.95rem;color:var(--muted);font-weight:500}
+ul{padding-left:20px}li{margin:6px 0}
+section h2{margin:40px 0 8px}
+footer{border-top:1px solid var(--border);background:var(--surface);margin-top:48px;padding:24px 0;color:var(--muted)}
+.popular{outline:2px solid var(--primary)}
+.tag{display:inline-block;background:var(--primary);color:#fff;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="container header-inner">
+  <span class="brand">FrameForge Studio</span>
+  <nav><a href="#features">Features</a><a href="#workflow">Workflow</a><a href="#pricing">Pricing</a><a href="https://github.com/shubhamgautambagde/frameforge-studio">GitHub</a></nav>
+</div></header>
+<main class="container">
+  <div class="demo-banner"><strong>Static demo page.</strong> This page only shows the product, features, and pricing. The full application is PHP + MySQL and runs on your own hosting; login, storyboard editing, uploads, and render jobs do not work on this demo page.</div>
+
+  <section class="hero">
+    <h1>Turn scenes into review-ready video sequences</h1>
+    <p class="lead">FrameForge Studio organizes your storyboard, AI render requests, clip reviews, and caption exports in one secure, self-hosted PHP workflow.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://github.com/shubhamgautambagde/frameforge-studio">Get the source on GitHub</a>
+      <a class="btn btn-secondary" href="#pricing">See pricing</a>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Features</h2>
+    <div class="grid grid-3">
+      <div class="card"><h3>Storyboard editor</h3><p class="muted">Order scenes, prompts, voice-over text, captions, and per-scene durations (2–600 seconds) in one board.</p></div>
+      <div class="card"><h3>Render queue</h3><p class="muted">Request AI renders with credit reservations. Failures, retries, and credit releases are recorded honestly — no fake videos.</p></div>
+      <div class="card"><h3>Review &amp; export</h3><p class="muted">Approve clips, build caption tracks, and export SRT subtitles plus JSON/ZIP project manifests.</p></div>
+      <div class="card"><h3>Workspaces &amp; roles</h3><p class="muted">Team workspaces with five roles and a server-side permission matrix on every record.</p></div>
+      <div class="card"><h3>Plans &amp; credits</h3><p class="muted">Free, Pro, and Team plans with a credit ledger, monthly quotas, and usage history.</p></div>
+      <div class="card"><h3>Admin &amp; security</h3><p class="muted">Admin dashboard, moderation, audit log, CSRF protection, encrypted provider keys, and hardened private uploads.</p></div>
+    </div>
+  </section>
+
+  <section id="workflow">
+    <h2>How it works</h2>
+    <div class="grid grid-3">
+      <div class="card"><h3>1. Build the storyboard</h3><p class="muted">Create a project and add scenes with prompts, style notes, voice-over, and captions.</p></div>
+      <div class="card"><h3>2. Queue the render</h3><p class="muted">Credits are reserved and the job enters the queue. Connect your own AI video provider key to enable real generation.</p></div>
+      <div class="card"><h3>3. Review and export</h3><p class="muted">Approve clips, fix captions, and export SRT or a project manifest for your editor.</p></div>
+    </div>
+    <p class="muted">Honest status: without a configured AI video provider, render requests fail with a clear <code>provider_disabled</code> message and reserved credits are released. The app never fabricates a video.</p>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <p class="muted">Prices in ₹ (INR), per month. Plan limits are enforced server-side in the full application.</p>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Free</h3><p class="price">₹0<span> / month</span></p>
+        <ul><li>3 projects</li><li>20 scenes per project</li><li>10 render credits / month</li><li>Community support</li></ul>
+      </div>
+      <div class="card popular">
+        <span class="tag">Popular</span>
+        <h3>Pro</h3><p class="price">₹999<span> / month</span></p>
+        <ul><li>20 projects</li><li>60 scenes per project</li><li>150 render credits / month</li><li>100 MB uploads</li><li>Priority queue</li><li>Email support</li></ul>
+      </div>
+      <div class="card">
+        <h3>Team</h3><p class="price">₹2,499<span> / month</span></p>
+        <ul><li>100 projects</li><li>100 scenes per project</li><li>600 render credits / month</li><li>512 MB uploads</li><li>5 team seats</li><li>Shared clip library &amp; review workflow</li><li>Admin controls</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Run the full application</h2>
+    <p class="muted">Requirements: PHP 8.1+ (8.3 recommended), MySQL 8 or MariaDB 10.6+, and an HTTPS web server. Point your web root at <code>public/</code>, open <code>/install/</code>, and follow the wizard. Full instructions are in the README on GitHub.</p>
+    <p><a class="btn btn-primary" href="https://github.com/shubhamgautambagde/frameforge-studio">View source and install guide</a></p>
+  </section>
+</main>
+<footer><div class="container">FrameForge Studio — self-hosted AI video storyboard and render-queue studio. Demo page only; the full app runs on PHP + MySQL hosting.</div></footer>
+</body>
+</html>

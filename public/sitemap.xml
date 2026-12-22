@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace https://example.test with the production origin before launch. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.test/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://example.test/features</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://example.test/pricing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.test/faq</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://example.test/contact</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://example.test/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://example.test/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+</urlset>
