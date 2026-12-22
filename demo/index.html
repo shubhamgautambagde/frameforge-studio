@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FrameForge Studio — AI Video Generator (Demo)</title>
-<meta name="description" content="FrameForge Studio is a self-hosted AI video storyboard and render-queue studio built with PHP and MySQL. Static demo page with features and pricing in ₹.">
+<meta name="description" content="FrameForge Studio is a self-hosted AI video storyboard and render-queue studio built with PHP and MySQL. Try the browser storyboard demo; features and pricing in ₹.">
 <style>
 :root{
   --bg:#070714; --bg2:#0b0b1e; --panel:#111128; --panel2:#161633;
@@ -254,6 +254,59 @@ footer{margin-top:88px;border-top:1px solid var(--line2);background:rgba(5,5,15,
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* ---------- interactive browser demo ---------- */
+.demo-panel{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.demo-banner{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:14px;border:1px dashed rgba(232,121,249,.45);background:rgba(217,70,239,.07);color:#f3e8ff;font-size:.94rem;margin-bottom:24px}
+.demo-banner strong{color:#fff}
+.demo-grid{display:grid;grid-template-columns:370px 1fr;gap:26px;align-items:start}
+.demo-form label{display:block;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);margin:0 0 8px}
+.demo-form textarea,.demo-form input{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;padding:12px 14px}
+.demo-form textarea{min-height:92px;resize:vertical}
+.demo-form textarea:focus,.demo-form input:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:transparent}
+.demo-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.demo-hint{font-size:.82rem;color:var(--muted2);margin-top:7px}
+.demo-error{display:none;margin-top:14px;padding:11px 14px;border-radius:11px;border:1px solid rgba(248,113,113,.5);background:rgba(248,113,113,.1);color:#fecaca;font-size:.9rem}
+.demo-error.show{display:block}
+.demo-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.demo-actions .btn{padding:11px 18px;font-size:.92rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none!important}
+.demo-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.stat{padding:15px 14px;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.03);text-align:center}
+.stat b{display:block;font-size:1.45rem;line-height:1.15}
+.stat span{font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted2)}
+.plan-fit{margin-top:12px;padding:12px 15px;border-radius:12px;border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.06);color:#cffafe;font-size:.9rem}
+.caption-stage{position:relative;border-radius:16px;aspect-ratio:16/8;overflow:hidden;border:1px solid var(--line2);margin-top:22px;display:grid;place-items:end center;padding:18px;transition:background .5s;
+ background:radial-gradient(420px 200px at 78% 18%,rgba(244,114,182,.5),transparent 62%),linear-gradient(135deg,#1e1b4b,#3b0764 60%,#500724)}
+.caption-stage .cap{background:rgba(0,0,0,.68);color:#fff;font-weight:700;font-size:.98rem;padding:8px 16px;border-radius:9px;text-align:center;max-width:94%}
+.caption-stage .cap-meta{position:absolute;top:12px;left:14px;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#e9d5ff;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:999px}
+.demo-col h3{font-size:1rem;font-weight:800;margin-bottom:14px}
+.scene-list{display:grid;gap:12px}
+.scene-card{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:15px 16px;border-radius:15px;border:1px solid var(--line2);background:rgba(255,255,255,.03);cursor:pointer;transition:border-color .2s,background .2s}
+.scene-card:hover{border-color:rgba(232,121,249,.45)}
+.scene-card.selected{border-color:var(--fuchsia);background:rgba(217,70,239,.09)}
+.scene-num{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:900;background:var(--grad);color:#fff}
+.scene-card .prompt{font-weight:650;color:#fff;overflow-wrap:anywhere}
+.scene-card .meta{font-size:.83rem;color:var(--muted2);margin-top:2px}
+.scene-tools{display:flex;gap:7px}
+.tool-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+.tool-btn:hover:not([disabled]){background:rgba(139,92,246,.22);border-color:rgba(232,121,249,.55)}
+.tool-btn[disabled]{opacity:.35;cursor:not-allowed}
+.empty-state{padding:34px 22px;text-align:center;border:1px dashed var(--line);border-radius:15px;color:var(--muted)}
+.caption-list{margin-top:24px;display:grid;gap:8px}
+.caption-row{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:10px 14px;border-radius:11px;background:rgba(0,0,0,.28);border:1px solid var(--line2);font-size:.9rem}
+.caption-row time{font-variant-numeric:tabular-nums;color:#f0abfc;font-weight:700;white-space:nowrap}
+.render-box{margin-top:26px;padding-top:24px;border-top:1px solid var(--line2)}
+.render-jobs{display:grid;gap:10px;margin-top:16px}
+.render-job{padding:13px 15px;border-radius:13px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.render-job .row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.render-job .name{font-weight:700;font-size:.92rem;overflow-wrap:anywhere}
+.render-job .bar{height:8px}
+.render-job .bar i{width:0;transition:width .25s linear}
+.render-note{font-size:.88rem;color:var(--muted);margin-top:14px}
+.render-note strong{color:#fff}
+@media(max-width:920px){.demo-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.demo-panel{padding:20px 16px}.demo-row{grid-template-columns:1fr}.scene-card{grid-template-columns:38px 1fr}.scene-tools{grid-column:2}.caption-row{grid-template-columns:1fr;gap:2px}.demo-stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat b{font-size:1.15rem}}
 </style>
 </head>
 <body>
@@ -269,6 +322,7 @@ footer{margin-top:88px;border-top:1px solid var(--line2);background:rgba(5,5,15,
       <span>FrameForge<small>Studio</small></span>
     </a>
     <nav class="links" aria-label="Main">
+      <a href="#try-demo">Try demo</a>
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
@@ -287,7 +341,7 @@ footer{margin-top:88px;border-top:1px solid var(--line2);background:rgba(5,5,15,
     <div class="orb orb-a" aria-hidden="true"></div>
     <div class="orb orb-b" aria-hidden="true"></div>
     <div class="container">
-      <span class="pill"><span class="dot" aria-hidden="true"></span> Self-hosted PHP + MySQL &middot; Static demo</span>
+      <span class="pill"><span class="dot" aria-hidden="true"></span> Self-hosted PHP + MySQL &middot; Interactive browser demo</span>
       <h1>Forge scenes into <span class="grad-text">cinematic AI video</span>, frame by frame</h1>
       <p class="lead">FrameForge Studio organizes your storyboard, AI render requests, clip reviews, and caption exports in one secure, self-hosted workflow — your server, your provider key, your credits.</p>
       <div class="hero-actions">
@@ -295,9 +349,10 @@ footer{margin-top:88px;border-top:1px solid var(--line2);background:rgba(5,5,15,
           <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
           View source on GitHub
         </a>
+        <a class="btn btn-ghost" href="#try-demo">Try the storyboard demo</a>
         <a class="btn btn-ghost" href="#pricing">See pricing</a>
       </div>
-      <p class="demo-note"><strong>Static demo page.</strong> This page only shows the product, features, and pricing. The full application is PHP + MySQL and runs on your own hosting — login, storyboard editing, uploads, and render jobs do not run here.</p>
+      <p class="demo-note"><strong>Honest demo limits.</strong> The storyboard builder below really works in your browser (sample data, saved only on this device). It does <strong>not</strong> generate AI video — real renders need the full PHP + MySQL app on your own hosting with a connected AI video provider.</p>
 
       <!-- editor mockup -->
       <div class="mock-wrap reveal">
@@ -399,6 +454,77 @@ footer{margin-top:88px;border-top:1px solid var(--line2);background:rgba(5,5,15,
       </div>
     </div>
   </div>
+
+
+  <!-- INTERACTIVE BROWSER DEMO -->
+  <section class="block" id="try-demo">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Try it now &middot; Browser demo</span>
+        <h2>Build a storyboard, <span class="grad-text">right here</span></h2>
+        <p>Add scenes, reorder them, watch duration and credits update live, preview captions, and run a labeled render-queue simulation.</p>
+      </div>
+      <div class="demo-panel reveal">
+        <p class="demo-banner">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f0abfc" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:2px" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.5"/></svg>
+          <span><strong>Browser-only demo with sample data.</strong> Everything below runs locally in your browser and is saved only in this browser (localStorage). No server, no account, and <strong>no real AI video generation</strong> — that requires the self-hosted app plus your own connected AI video provider key.</span>
+        </p>
+        <div class="demo-grid">
+          <div class="demo-form">
+            <label for="scene-prompt">Scene prompt</label>
+            <textarea id="scene-prompt" maxlength="240" placeholder="Example: Aerial shot over a neon-lit city at dusk, slow push-in"></textarea>
+            <div class="demo-row">
+              <div>
+                <label for="scene-duration">Duration (seconds)</label>
+                <input id="scene-duration" type="number" min="2" max="60" step="1" value="6">
+                <p class="demo-hint">Demo range 2&ndash;60s. The full app allows 2&ndash;600s per scene.</p>
+              </div>
+              <div>
+                <label for="scene-caption">Caption (optional)</label>
+                <input id="scene-caption" type="text" maxlength="120" placeholder="Defaults to your prompt">
+                <p class="demo-hint">Leave blank to preview the prompt as the caption.</p>
+              </div>
+            </div>
+            <p class="demo-error" id="demo-error" role="alert"></p>
+            <div class="demo-actions">
+              <button class="btn btn-primary" id="add-scene" type="button">Add scene</button>
+              <button class="btn btn-ghost" id="load-sample" type="button">Load sample scenes</button>
+              <button class="btn btn-ghost" id="clear-scenes" type="button">Clear all</button>
+            </div>
+            <div class="demo-stats" aria-live="polite">
+              <div class="stat"><b id="stat-scenes">0</b><span>Scenes</span></div>
+              <div class="stat"><b id="stat-duration">0:00</b><span>Total duration</span></div>
+              <div class="stat"><b id="stat-credits">0</b><span>Credits est.</span></div>
+            </div>
+            <p class="plan-fit" id="plan-fit" aria-live="polite"></p>
+            <div class="caption-stage" id="caption-stage">
+              <span class="cap-meta" id="caption-meta">Caption preview</span>
+              <span class="cap" id="caption-text">Add a scene to preview its caption here.</span>
+            </div>
+            <div class="demo-actions">
+              <button class="btn btn-ghost" id="play-captions" type="button">Play caption preview</button>
+              <button class="btn btn-ghost" id="download-srt" type="button">Download captions (.srt)</button>
+            </div>
+          </div>
+          <div class="demo-col">
+            <h3>Your storyboard <span style="color:var(--muted2);font-weight:600;font-size:.85rem">(click a scene to preview its caption)</span></h3>
+            <div class="scene-list" id="scene-list"></div>
+            <h3 style="margin-top:26px">Caption timeline</h3>
+            <div class="caption-list" id="caption-list"></div>
+            <div class="render-box">
+              <h3>Render queue &mdash; simulation only</h3>
+              <p class="render-note">This simulates how the queue in the full app reserves credits (5 per scene render, matching the app default) and reports progress. <strong>No video is generated and no credits are charged.</strong></p>
+              <div class="demo-actions">
+                <button class="btn btn-primary" id="simulate-render" type="button">Simulate render queue</button>
+              </div>
+              <div class="render-jobs" id="render-jobs" aria-live="polite"></div>
+              <p class="render-note" id="render-result" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- FEATURES -->
   <section class="block" id="features">
@@ -546,7 +672,7 @@ footer{margin-top:88px;border-top:1px solid var(--line2);background:rgba(5,5,15,
       <div class="faq-grid">
         <article class="faq-item reveal">
           <h3><span class="q">?</span>Is this a working app?</h3>
-          <p>No. This is a static demo page showing features and pricing. Login, storyboard editing, uploads, and render jobs run only in the full PHP + MySQL application on your own hosting.</p>
+          <p>Partly. The storyboard builder above is a real browser-only demo (add, reorder, and delete scenes; live duration and credit totals; caption preview; a labeled render simulation; sample data saved only in your browser). Login, uploads, team workspaces, and real render jobs run only in the full PHP + MySQL application on your own hosting.</p>
         </article>
         <article class="faq-item reveal d1">
           <h3><span class="q">?</span>Does it generate real AI video?</h3>
@@ -592,6 +718,7 @@ footer{margin-top:88px;border-top:1px solid var(--line2);background:rgba(5,5,15,
     </a>
     <p class="note">Self-hosted AI video storyboard and render-queue studio. Demo page only — the full app runs on PHP + MySQL hosting.</p>
     <nav aria-label="Footer">
+      <a href="#try-demo">Try demo</a>
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
@@ -613,6 +740,211 @@ footer{margin-top:88px;border-top:1px solid var(--line2);background:rgba(5,5,15,
     });
   },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
   els.forEach(function(el){io.observe(el)});
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var KEY="frameforge-demo-scenes-v1";
+  var CREDITS_PER_SCENE=5;
+  var SAMPLE=[
+    {prompt:"Aerial shot over a neon-lit city at dusk, slow push-in",duration:6,caption:"The city wakes up in violet light."},
+    {prompt:"Close-up of hands sketching a storyboard on a tablet",duration:5,caption:"Every frame starts as an idea."},
+    {prompt:"Rooftop reveal as the sun rises behind the skyline",duration:8,caption:"Then the story takes flight."}
+  ];
+  var GRADS=[
+    "radial-gradient(420px 200px at 78% 18%,rgba(244,114,182,.5),transparent 62%),linear-gradient(135deg,#1e1b4b,#3b0764 60%,#500724)",
+    "radial-gradient(420px 200px at 20% 15%,rgba(34,211,238,.45),transparent 62%),linear-gradient(135deg,#082f49,#312e81 60%,#4a044e)",
+    "radial-gradient(420px 200px at 80% 85%,rgba(251,191,36,.4),transparent 62%),linear-gradient(135deg,#500724,#701a75 55%,#1e1b4b)",
+    "radial-gradient(420px 200px at 15% 85%,rgba(52,211,153,.4),transparent 62%),linear-gradient(135deg,#022c22,#1e3a5f 60%,#3b0764)"
+  ];
+  function $(id){return document.getElementById(id)}
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function fmt(sec){var m=Math.floor(sec/60),r=sec%60;return m+":"+(r<10?"0":"")+r}
+  function srtTime(sec){var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),r=sec%60;
+    function pad(n){return (n<10?"0":"")+n} return pad(h)+":"+pad(m)+":"+pad(r)+",000"}
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(raw===null) return SAMPLE.slice();
+      var arr=JSON.parse(raw);
+      if(!Array.isArray(arr)) return SAMPLE.slice();
+      return arr.filter(function(x){return x&&typeof x.prompt==="string"}).map(function(x){
+        return {prompt:x.prompt.slice(0,240),
+                duration:Math.min(60,Math.max(2,parseInt(x.duration,10)||6)),
+                caption:typeof x.caption==="string"?x.caption.slice(0,120):""};
+      });
+    }catch(e){return SAMPLE.slice()}
+  }
+  var scenes=load();
+  var selected=scenes.length?0:-1;
+  var simulating=false, playing=false, playTimer=null;
+
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(scenes))}catch(e){}}
+  function captionOf(sc){return (sc.caption&&sc.caption.trim())?sc.caption.trim():sc.prompt}
+  function totals(){
+    var dur=0; scenes.forEach(function(sc){dur+=sc.duration});
+    return {count:scenes.length,duration:dur,credits:scenes.length*CREDITS_PER_SCENE};
+  }
+  function showError(msg){
+    var el=$("demo-error");
+    if(msg){el.textContent=msg;el.classList.add("show")}else{el.textContent="";el.classList.remove("show")}
+  }
+  function render(){
+    var t=totals();
+    $("stat-scenes").textContent=t.count;
+    $("stat-duration").textContent=fmt(t.duration);
+    $("stat-credits").textContent=t.credits;
+    var fit=$("plan-fit");
+    if(t.count===0){fit.textContent="Add a scene to see the estimated credit cost. Demo rate: 5 credits per scene render (the full app default)."}
+    else if(t.credits<=10){fit.textContent="Estimated "+t.credits+" credits — fits the Free plan's 10 monthly render credits (₹0)."}
+    else if(t.credits<=150){fit.textContent="Estimated "+t.credits+" credits — above Free (10/month), within Pro's 150 monthly credits (₹999/month)."}
+    else if(t.credits<=600){fit.textContent="Estimated "+t.credits+" credits — within Team's 600 monthly credits (₹2,499/month)."}
+    else{fit.textContent="Estimated "+t.credits+" credits — above Team's 600 monthly credits (₹2,499/month); you would need extra credits or fewer scenes."}
+
+    var list=$("scene-list");
+    if(!scenes.length){
+      list.innerHTML='<div class="empty-state">No scenes yet. Write a prompt on the left and choose <strong>Add scene</strong>, or load the sample scenes.</div>';
+    }else{
+      list.innerHTML=scenes.map(function(sc,i){
+        return '<article class="scene-card'+(i===selected?" selected":"")+'" data-index="'+i+'" tabindex="0" aria-label="Scene '+(i+1)+'">'
+          +'<span class="scene-num">'+(i+1)+'</span>'
+          +'<div><div class="prompt">'+esc(sc.prompt)+'</div>'
+          +'<div class="meta">'+sc.duration+'s &middot; '+CREDITS_PER_SCENE+' credits est. &middot; caption: '+esc(captionOf(sc))+'</div></div>'
+          +'<div class="scene-tools">'
+          +'<button class="tool-btn" type="button" data-act="up" data-index="'+i+'" '+(i===0?"disabled":"")+' aria-label="Move scene '+(i+1)+' up" title="Move up"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 15 7-7 7 7"/></svg></button>'
+          +'<button class="tool-btn" type="button" data-act="down" data-index="'+i+'" '+(i===scenes.length-1?"disabled":"")+' aria-label="Move scene '+(i+1)+' down" title="Move down"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></button>'
+          +'<button class="tool-btn" type="button" data-act="del" data-index="'+i+'" aria-label="Delete scene '+(i+1)+'" title="Delete"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0-1 13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 7"/></svg></button>'
+          +'</div></article>';
+      }).join("");
+    }
+
+    var at=0;
+    $("caption-list").innerHTML=scenes.length?scenes.map(function(sc,i){
+      var row='<div class="caption-row"><time>'+srtTime(at).slice(0,8)+' &rarr; '+srtTime(at+sc.duration).slice(0,8)+'</time><span>'+esc(captionOf(sc))+'</span></div>';
+      at+=sc.duration; return row;
+    }).join(""):'<div class="empty-state">Captions will appear here with timestamps once you add scenes.</div>';
+
+    if(selected>=scenes.length) selected=scenes.length-1;
+    if(selected>=0&&scenes[selected]){
+      $("caption-text").textContent=captionOf(scenes[selected]);
+      $("caption-meta").textContent="Scene "+(selected+1)+" of "+scenes.length+" · "+scenes[selected].duration+"s";
+      $("caption-stage").style.background=GRADS[selected%GRADS.length];
+    }else{
+      $("caption-text").textContent="Add a scene to preview its caption here.";
+      $("caption-meta").textContent="Caption preview";
+      $("caption-stage").style.background=GRADS[0];
+    }
+    $("simulate-render").disabled=simulating||!scenes.length;
+    $("play-captions").disabled=!scenes.length;
+    $("download-srt").disabled=!scenes.length;
+  }
+
+  $("add-scene").addEventListener("click",function(){
+    var prompt=$("scene-prompt").value.trim();
+    var duration=parseInt($("scene-duration").value,10);
+    var caption=$("scene-caption").value.trim();
+    if(!prompt){showError("Write a scene prompt first — for example, what the camera should show.");$("scene-prompt").focus();return}
+    if(isNaN(duration)||duration<2||duration>60){showError("Duration must be between 2 and 60 seconds in this demo.");$("scene-duration").focus();return}
+    showError("");
+    scenes.push({prompt:prompt,duration:duration,caption:caption});
+    selected=scenes.length-1;
+    $("scene-prompt").value="";$("scene-caption").value="";
+    save();render();
+    $("scene-prompt").focus();
+  });
+  $("scene-prompt").addEventListener("keydown",function(e){
+    if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)){$("add-scene").click()}
+  });
+  $("load-sample").addEventListener("click",function(){
+    scenes=SAMPLE.map(function(x){return{prompt:x.prompt,duration:x.duration,caption:x.caption}});
+    selected=0;showError("");save();render();
+  });
+  $("clear-scenes").addEventListener("click",function(){
+    scenes=[];selected=-1;showError("");$("render-jobs").innerHTML="";$("render-result").textContent="";
+    save();render();
+  });
+  $("scene-list").addEventListener("click",function(e){
+    var btn=e.target.closest?e.target.closest("button[data-act]"):null;
+    if(btn){
+      var i=parseInt(btn.getAttribute("data-index"),10),act=btn.getAttribute("data-act");
+      if(act==="del"){scenes.splice(i,1);if(selected>=scenes.length)selected=scenes.length-1}
+      if(act==="up"&&i>0){var a=scenes[i-1];scenes[i-1]=scenes[i];scenes[i]=a;selected=i-1}
+      if(act==="down"&&i<scenes.length-1){var b=scenes[i+1];scenes[i+1]=scenes[i];scenes[i]=b;selected=i+1}
+      save();render();return;
+    }
+    var card=e.target.closest?e.target.closest(".scene-card"):null;
+    if(card){selected=parseInt(card.getAttribute("data-index"),10);render()}
+  });
+  $("scene-list").addEventListener("keydown",function(e){
+    if(e.key!=="Enter"&&e.key!==" ")return;
+    var card=e.target.closest?e.target.closest(".scene-card"):null;
+    if(card&&e.target===card){e.preventDefault();selected=parseInt(card.getAttribute("data-index"),10);render()}
+  });
+
+  $("play-captions").addEventListener("click",function(){
+    if(playing){clearTimeout(playTimer);playing=false;$("play-captions").textContent="Play caption preview";return}
+    if(!scenes.length)return;
+    playing=true;$("play-captions").textContent="Stop caption preview";
+    var i=0;
+    (function step(){
+      if(!playing)return;
+      if(i>=scenes.length){playing=false;$("play-captions").textContent="Play caption preview";return}
+      selected=i;render();
+      var wait=Math.min(2600,Math.max(900,scenes[i].duration*350));
+      i++;playTimer=setTimeout(step,wait);
+    })();
+  });
+
+  $("download-srt").addEventListener("click",function(){
+    if(!scenes.length)return;
+    var at=0,lines=[];
+    scenes.forEach(function(sc,i){
+      lines.push(String(i+1),srtTime(at)+" --> "+srtTime(at+sc.duration),captionOf(sc),"");
+      at+=sc.duration;
+    });
+    var blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download="frameforge-storyboard-captions.srt";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  });
+
+  $("simulate-render").addEventListener("click",function(){
+    if(simulating||!scenes.length)return;
+    simulating=true;render();
+    var t=totals();
+    $("render-result").textContent="Simulation started: "+t.count+" scene job(s), "+t.credits+" credits would be reserved in the full app. Nothing is charged here.";
+    $("render-jobs").innerHTML=scenes.map(function(sc,i){
+      return '<div class="render-job" id="job-'+i+'"><div class="row"><span class="name">Scene '+(i+1)+': '+esc(sc.prompt)+'</span>'
+        +'<span class="status st-queue" data-status>Queued (simulated)</span></div>'
+        +'<div class="meta" style="font-size:.78rem;color:var(--muted2);margin-top:3px">'+CREDITS_PER_SCENE+' credits would be reserved &middot; '+sc.duration+'s scene</div>'
+        +'<div class="bar"><i data-bar></i></div></div>';
+    }).join("");
+    var idx=0;
+    (function next(){
+      if(idx>=scenes.length){
+        simulating=false;
+        $("render-result").innerHTML="<strong>Simulation complete.</strong> In the full app these jobs would now wait for your connected AI video provider; without one they would fail honestly with <code>provider_disabled</code> and the reserved credits would be released. No video was generated in this browser demo.";
+        render();return;
+      }
+      var job=$("job-"+idx),status=job.querySelector("[data-status]"),bar=job.querySelector("[data-bar]");
+      status.textContent="Simulating render…";status.className="status st-render";
+      var pct=0;
+      var iv=setInterval(function(){
+        pct+=Math.random()*16+7;
+        if(pct>=100){
+          pct=100;clearInterval(iv);
+          status.textContent="Done (simulated)";status.className="status st-done";
+          idx++;setTimeout(next,220);
+        }
+        bar.style.width=pct+"%";
+      },160);
+    })();
+  });
+
+  render();
 })();
 </script>
 </body>
